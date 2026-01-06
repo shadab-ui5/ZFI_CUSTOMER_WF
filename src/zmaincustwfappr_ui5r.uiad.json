@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Maintain Customer Workflow Approver"
+  },
+  "ui5AppDetails": {
+    "appId": "zcustwfrule"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_71B66FB1B2CE396023C0116E174A9BE24B5C7932_TM",
+    "semanticObject": "zcustapprwf",
+    "action": "manage",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_71B66FB1B2CE396023C0116E174A9BE24B5C7932_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Maintain Customer Workflow Approver"
+      }
+    }
+  ]
+}

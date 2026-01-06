@@ -1,0 +1,442 @@
+@Metadata.layer: #CORE
+
+@UI: {
+  headerInfo: {
+    typeName: 'Customer Approval',
+    typeNamePlural: 'Customer Approvals',
+    title: {
+      type: #STANDARD,
+      label: 'Customer Approval Request',
+      value: 'Customer'
+    },
+    description: {
+      type: #STANDARD,
+      label: 'Customer Name',
+      value: 'CustomerName'
+    }
+  }
+}
+
+annotate view ZFI_I_CusAppr with
+{
+
+  //LIST REPORT – LINE ITEMS (first screen)
+
+  @UI.lineItem: [
+    /* Actions */
+    {
+      position: 5,
+      importance: #HIGH,
+      type: #FOR_ACTION,
+      dataAction: 'Approve',
+      label: 'Approve'
+    },
+    {
+      position: 6,
+      importance: #HIGH,
+      type: #FOR_ACTION,
+      dataAction: 'Reject',
+      label: 'Reject'
+    },
+
+    /* Columns */
+    {
+      position: 10,
+      importance: #HIGH,
+      label: 'Customer',
+      value: 'Customer'
+    },
+    {
+      position: 20,
+      importance: #HIGH,
+      label: 'Customer Name',
+      value: 'CustomerName'
+    },
+    {
+      position: 30,
+      importance: #HIGH,
+      label: 'Company Code',
+      value: 'CompanyCode'
+    },
+    {
+      position: 32,
+      importance: #MEDIUM,
+      label: 'Sales Office',
+      value: 'SalesOffice'
+    },
+    {
+      position: 33,
+      importance: #MEDIUM,
+      label: 'Sales Office Description',
+      value: 'SalesOfficeDesc'
+    },
+    {
+      position: 34,
+      importance: #MEDIUM,
+      label: 'Customer Group',
+      value: 'CustGroup'
+    },
+    {
+      position: 35,
+      importance: #MEDIUM,
+      label: 'Sales Group',
+      value: 'SalesGroup'
+    },
+    {
+      position: 36,
+      importance: #MEDIUM,
+      label: 'Region',
+      value: 'Region'
+    },
+    {
+      position: 37,
+      importance: #MEDIUM,
+      label: 'Street',
+      value: 'Street'
+    },
+    {
+      position: 38,
+      importance: #MEDIUM,
+      label: 'Street 2',
+      value: 'Street2'
+    },
+    {
+      position: 39,
+      importance: #MEDIUM,
+      label: 'Street 3',
+      value: 'Street3'
+    },
+
+    {
+      position: 40,
+      importance: #MEDIUM,
+      label: 'Current Level',
+      value: 'CurrentLevel'
+    },
+    {
+      position: 50,
+      importance: #HIGH,
+      label: 'Status',
+      value: 'Status'
+    },
+    {
+      position: 60,
+      importance: #MEDIUM,
+      label: 'Requested On',
+      value: 'RequestedOn'
+    },
+    {
+      position: 70,
+      importance: #MEDIUM,
+      label: 'Current Approver',
+      value: 'CurrentApprover'
+    }
+  ]
+
+  //    ACTIONS – LIST + OBJECT PAGE HEADER
+  @UI: {
+    identification: [
+      {
+        position: 5,
+        type: #FOR_ACTION,
+        dataAction: 'Approve',
+        label: 'Approve Request',
+        emphasized: true
+      },
+      {
+        position: 6,
+        type: #FOR_ACTION,
+        dataAction: 'Reject',
+        label: 'Reject Request',
+        emphasized: true
+      }
+    ]
+  }
+
+
+  // FACETS – OBJECT PAGE SECTIONS
+  @UI.facet: [
+    {
+      id: 'GeneralInfo',
+      purpose: #STANDARD,
+      type: #IDENTIFICATION_REFERENCE,
+      label: 'General Information',
+      position: 10,
+      targetQualifier: 'GeneralInfo'
+    },
+    {
+      id: 'ApprovalStatus',
+      purpose: #STANDARD,
+      type: #IDENTIFICATION_REFERENCE,
+      label: 'Approval Status',
+      position: 20,
+      targetQualifier: 'ApprovalStatus'
+    },
+    {
+      id: 'ApprovalHistory',
+      purpose: #STANDARD,
+      type: #LINEITEM_REFERENCE,
+      label: 'Approval History',
+      position: 30,
+      targetElement: '_History'
+    }
+  ]
+
+  //   * FILTERS (Selection Fields) – FIRST SCREEN
+  //   * + OBJECT PAGE IDENTIFICATION (merged!)
+
+  //  " Customer – filter only
+  @UI: {
+    selectionField: [ { position: 10 } ]
+  }
+  Customer;
+
+  //  " CustomerName – filter only
+  @UI: {
+    selectionField: [ { position: 20 } ]
+  }
+  CustomerName;
+
+  //  " Region – filter + General Information section
+  @UI: {
+    selectionField: [ { position: 30 } ],
+    identification: [ {
+      qualifier: 'GeneralInfo',
+      position: 50,
+      label: 'Region'
+    } ]
+  }
+  Region;
+
+  //  " Status – filter + Approval Status section
+  @UI: {
+    selectionField: [ { position: 50 } ],
+    identification: [ {
+      qualifier: 'ApprovalStatus',
+      position: 10,
+      label: 'Status'
+    } ]
+  }
+  Status;
+
+  //  " RequestedOn – filter + Approval Status section (Requested At)
+  @UI: {
+    selectionField: [ { position: 60 } ],
+    identification: [ {
+      qualifier: 'ApprovalStatus',
+      position: 60,
+      label: 'Requested At'
+    } ]
+  }
+  RequestedOn;
+
+  //  " SalesOrg – filter + General Information section
+  @UI: {
+    selectionField: [ { position: 100 } ],
+    identification: [ {
+      qualifier: 'GeneralInfo',
+      position: 20,
+      label: 'Sales Organization'
+    } ]
+  }
+  SalesOrg;
+
+  //  " Division – filter + General Information section
+  @UI: {
+    selectionField: [ { position: 110 } ],
+    identification: [ {
+      qualifier: 'GeneralInfo',
+      position: 40,
+      label: 'Division'
+    } ]
+  }
+  Division;
+
+  //  " ChangeType – filter + Approval Status section
+  @UI: {
+    selectionField: [ { position: 120 } ],
+    identification: [ {
+      qualifier: 'ApprovalStatus',
+      position: 40,
+      label: 'Change Type'
+    } ]
+  }
+  ChangeType;
+
+  //  " RequestedBy – filter + Approval Status section
+  @UI: {
+    selectionField: [ { position: 130 } ],
+    identification: [ {
+      qualifier: 'ApprovalStatus',
+      position: 50,
+      label: 'Requested By'
+    } ]
+  }
+  RequestedBy;
+
+  //  " Sales Office – filter + General Information section
+  @UI: {
+    selectionField: [ { position: 140 } ],
+    identification: [ {
+    qualifier: 'GeneralInfo',
+    position: 90,
+    label: 'Sales Office'
+  } ]
+  }
+  SalesOffice;
+
+  //  " Current Approver – Approval Status
+  @UI: {
+     selectionField: [ { position: 150 } ],
+     identification: [ {
+     qualifier: 'ApprovalStatus',
+     position: 20,
+     label: 'Current Approver'
+   } ]
+   }
+  CurrentApprover;
+
+  //   * OBJECT PAGE ONLY FIELDS
+
+  //  " Company Code – General Information
+  @UI.identification: [ {
+    qualifier: 'GeneralInfo',
+    position: 10,
+    label: 'Company Code'
+  } ]
+  CompanyCode;
+
+  //  " Distribution Channel – General Information
+  @UI.identification: [ {
+    qualifier: 'GeneralInfo',
+    position: 30,
+    label: 'Distribution Channel'
+  } ]
+  DistrChan;
+
+  //  " Street – General Information
+  @UI.identification: [ {
+    qualifier: 'GeneralInfo',
+    position: 55,
+    label: 'Street'
+  } ]
+  Street;
+
+  //  " Street 2 – General Information
+  @UI.identification: [ {
+    qualifier: 'GeneralInfo',
+    position: 56,
+    label: 'Street 2'
+  } ]
+  Street2;
+
+  //  " Street 3 – General Information
+  @UI.identification: [ {
+    qualifier: 'GeneralInfo',
+    position: 57,
+    label: 'Street 3'
+  } ]
+  Street3;
+
+  //  " City – General Information
+  @UI.identification: [ {
+    qualifier: 'GeneralInfo',
+    position: 60,
+    label: 'City'
+  } ]
+  City;
+
+  //  " State – General Information
+  @UI.identification: [ {
+    qualifier: 'GeneralInfo',
+    position: 70,
+    label: 'State'
+  } ]
+  State;
+
+  //  " Postal Code – General Information
+  @UI.identification: [ {
+    qualifier: 'GeneralInfo',
+    position: 80,
+    label: 'Postal Code'
+  } ]
+  PostalCode;
+
+  //  " Sales Office Description – General Information
+  @UI.identification: [ {
+    qualifier: 'GeneralInfo',
+    position: 100,
+    label: 'Sales Office Description'
+  } ]
+  SalesOfficeDesc;
+
+  //  //  " Current Approver – Approval Status
+  //  @UI.identification: [ {
+  //    qualifier: 'ApprovalStatus',
+  //    position: 20,
+  //    label: 'Current Approver'
+  //  } ]
+  //  CurrentApprover;
+
+  //  " Customer Group – General Information
+  @UI.identification: [ {
+    qualifier: 'GeneralInfo',
+    position: 110,
+    label: 'Customer Group'
+  } ]
+  CustGroup;
+
+  //  " Sales Group – General Information
+  @UI.identification: [ {
+    qualifier: 'GeneralInfo',
+    position: 120,
+    label: 'Sales Group'
+  } ]
+  SalesGroup;
+
+  //  " Current Level – Approval Status
+  @UI.identification: [ {
+    qualifier: 'ApprovalStatus',
+    position: 30,
+    label: 'Current Level'
+  } ]
+  CurrentLevel;
+
+  //  " Last Update At – Approval Status
+  @UI.identification: [ {
+    qualifier: 'ApprovalStatus',
+    position: 70,
+    label: 'Last Update At'
+  } ]
+  LastUpdateOn;
+
+  //  " Final Level – Approval Status
+  @UI.identification: [ {
+    qualifier: 'ApprovalStatus',
+    position: 80,
+    label: 'Final Level'
+  } ]
+  MaxLevel;
+
+  //  " Final Approver – Approval Status
+  @UI.identification: [ {
+    qualifier: 'ApprovalStatus',
+    position: 90,
+    label: 'Final Approver'
+  } ]
+  FinalApprover;
+
+  //   * HIDDEN TECHNICAL FIELDS
+
+  @Consumption.filter: {
+    defaultValue : 'X',
+    hidden       : true
+  }
+  IsAuthorized;
+
+  @UI.hidden: true
+  UUID;
+
+  @UI.hidden: true
+  FinalApprovedOn;
+}

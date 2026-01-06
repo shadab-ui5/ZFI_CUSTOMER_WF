@@ -1,0 +1,27 @@
+managed implementation in class zbp_fi_i_cusrules unique;
+strict ( 2 );
+
+define behavior for ZFI_I_CusRules //alias <alias_name>
+persistent table zfi_cus_wfrules
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create ( authorization : global );
+  update;
+  delete;
+  field ( readonly : update ) CompCode, LevelNo, SalesOffice, CustomerGroup;
+
+  mapping for zfi_cus_wfrules
+    {
+      CompCode        = comp_code;
+      LevelNo         = level_no;
+      SalesOffice     = sales_office;
+      CustomerGroup   = cust_group;
+      SalesOfficeDesc = sales_office_desc;
+      Approver        = approver;
+      Email           = email;
+      Active          = active;
+    }
+
+}

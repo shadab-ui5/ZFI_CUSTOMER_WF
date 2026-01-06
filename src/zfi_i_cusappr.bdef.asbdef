@@ -1,0 +1,117 @@
+managed implementation in class zbp_fi_i_cusappr unique;
+strict;
+
+define behavior for ZFI_I_CusAppr alias Approval
+persistent table zfi_cus_appr
+lock master
+authorization master ( instance )
+{
+
+
+  field ( readonly )
+  UUID,
+  Customer,
+  CustomerName,
+  Region,
+  SalesOffice,
+  SalesOfficeDesc,
+  City,
+  State,
+  PostalCode,
+  SalesOrg,
+  DistrChan,
+  Division,
+  CompanyCode,
+  ChangeType,
+  Status,
+  CurrentLevel,
+  MaxLevel,
+  CurrentApprover,
+  RequestedBy,
+  RequestedOn,
+  FinalApprover,
+  FinalApprovedOn,
+  LastUpdateOn;
+
+  //  field ( readonly : update )
+  //  Status,
+  //  CurrentLevel,
+  //  MaxLevel,
+  //  CurrentApprover,
+  //  LastUpdateOn;
+
+  // Association with create enabled for history
+  association _History;
+  // { create; }
+
+  // Actions with parameters for comments
+  action ( features : instance ) Approve parameter ZFI_S_CUSAPPR_PARAM result [1] $self;
+  action ( features : instance ) Reject parameter ZFI_S_CUSAPPR_PARAM result [1] $self;
+
+  side effects
+  {
+    action Approve affects $self, entity _History;
+    action Reject affects $self, entity _History;
+
+  }
+
+  mapping for zfi_cus_appr
+    {
+      ChangeType      = change_type;
+      City            = city;
+      CompanyCode     = comp_code;
+      CurrentApprover = current_approver;
+      CurrentLevel    = current_level;
+      Customer        = customer;
+      CustomerName    = customer_name;
+      DistrChan       = distr_chan;
+      Division        = division;
+      FinalApprovedOn = final_approved_ts;
+      FinalApprover   = final_approver;
+      LastUpdateOn    = last_update_ts;
+      MaxLevel        = max_level;
+      PostalCode      = postal_code;
+      Region          = region;
+      RequestedBy     = requested_by;
+      RequestedOn     = requested_ts;
+      SalesOrg        = sales_org;
+      SalesOffice     = sales_office;
+      SalesOfficeDesc = sales_office_desc;
+      State           = state;
+      Status          = status;
+      uuid            = uuid;
+    }
+
+}
+
+define behavior for ZFI_I_CusAprHis alias History
+persistent table zfi_cus_apr_his
+lock dependent by _Header
+authorization dependent by _Header
+{
+
+
+  // Make ALL fields readonly
+  field ( readonly )
+  HistUUID,
+  ParentUUID,
+  ActionBy,
+  ActionOn,
+  ApproverComment,
+  LevelNo,
+  Action;
+
+  association _Header;
+
+  mapping for zfi_cus_apr_his
+    {
+      Action          = action;
+      ActionBy        = action_by;
+      ActionOn        = action_ts;
+      ApproverComment = appr_comment;
+      HistUUID        = hist_uuid;
+      LevelNo         = level_no;
+      ParentUUID      = parent_uuid;
+    }
+
+}

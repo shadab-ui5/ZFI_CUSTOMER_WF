@@ -1,0 +1,116 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: { typeName: 'Approval Matrix for Customer',
+                typeNamePlural: 'Approval Matrix for Customer',
+                title: { type: #STANDARD, label: 'Company Code', value: 'CompCode' } }
+              }
+annotate entity zfi_c_cusrules with
+{
+
+  @UI.facet: [ { id:              'ApprovalMatrix',
+                   purpose:         #STANDARD,
+                   type:            #IDENTIFICATION_REFERENCE,
+                   label:           'Header',
+                   position:        10 } ]
+  @EndUserText.label: 'Company Code'
+  
+  @Consumption.valueHelpDefinition: [
+    {
+      entity: {
+        name: 'I_COMPANYCODEVH',
+        element: 'CompanyCode'
+      }
+    }
+  ]
+  
+  @UI: {  lineItem:       [ { position: 10 } ],
+          identification: [ { position: 10 } ],
+          selectionField: [ { position: 10 } ] }
+  CompCode;
+
+  @EndUserText.label: 'Approval Level'
+  @UI: {  lineItem:       [ { position: 20 } ],
+       identification: [ { position: 20 } ],
+       selectionField: [ { position: 20 } ] }
+  LevelNo;
+
+  @EndUserText.label: 'Customer Group'
+
+  @Consumption.valueHelpDefinition: [
+    {
+      entity: {
+        name: 'ZFI_I_CUST_GROUP_VH',
+        element: 'CustomerGroup'
+      }
+    }
+  ]
+
+  @UI: {  lineItem:       [ { position: 25 } ],
+       identification: [ { position: 25 } ],
+       selectionField: [ { position: 25 } ] }
+  CustomerGroup;
+
+  @Consumption.valueHelpDefinition: [
+    {
+      entity: {
+        name: 'I_SALESOFFICETEXT',
+        element: 'SalesOffice'
+      }
+    }
+  ]
+
+  @EndUserText.label: 'Sales Office'
+  @UI: {  lineItem:       [ { position: 30 } ],
+       identification: [ { position: 30 } ],
+       selectionField: [ { position: 30 } ] }
+  SalesOffice;
+
+  @Consumption.valueHelpDefinition: [
+    {
+      entity: {
+        name: 'I_SALESOFFICETEXT',
+        element: 'SalesOfficeName'
+      }
+    }
+  ]
+  
+  @EndUserText.label: 'Sales Office Desc.'
+  @UI: {  lineItem:       [ { position: 40 } ],
+       identification: [ { position: 40 } ],
+       selectionField: [ { position: 40 } ] }
+  SalesOfficeDesc;
+
+  @Consumption.valueHelpDefinition: [
+    {
+      entity: {
+        name: 'I_BusinessUserVH',
+        element: 'UserID'
+      }
+    }
+  ]
+
+  @EndUserText.label: 'Approver ID'
+  @UI: {  lineItem:       [ { position: 50 } ] ,
+        identification: [ { position: 50 } ]}
+  Approver;
+
+  @Consumption.valueHelpDefinition: [
+    {
+      entity: {
+        name: 'I_BusinessUserVH',
+        element: 'DefaultEmailAddress'
+      }
+    }
+  ]
+
+  @EndUserText.label: 'Email ID'
+  @UI: {  lineItem:       [ { position: 60 } ] ,
+        identification: [ { position: 60 } ]}
+  Email;
+
+  @EndUserText.label: 'Active'
+  @UI: {  lineItem:       [ { position: 70 } ] ,
+        identification: [ { position: 70 } ]}
+  Active;
+
+}

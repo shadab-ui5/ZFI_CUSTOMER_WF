@@ -1,0 +1,4 @@
+@EndUserText.label: 'FI: Customer Approval Rules'
+define service Zfi_ui_cusrules_srv {
+  expose zfi_c_cusrules as cusRules;
+}

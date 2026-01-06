@@ -1,0 +1,5 @@
+@EndUserText.label: 'FI: Customer Approval Service Definition'
+define service ZFI_CUS_APPR_SRV {
+  expose ZFI_I_CusAppr   as CusAppr;
+  expose ZFI_I_CusAprHis as CusApprHist;
+}
